@@ -1,6 +1,6 @@
 import * as T from "three";
 import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
-export function mount(stage, sequence) {
+export function mount(stage, sequence, product = null) {
   const r = new T.WebGLRenderer({ antialias: true, alpha: true });
   r.toneMapping = T.ACESFilmicToneMapping;
   r.toneMappingExposure = 0.67;
@@ -65,10 +65,16 @@ export function mount(stage, sequence) {
   // A single analytic glass surface avoids a full-screen transmission pass.
   glass.material.dispose();
   const sun = { value: 0 };
+  const pigment = (hex) => new T.Color(hex).convertLinearToSRGB();
   glass.material = new T.ShaderMaterial({
     transparent: true,
+    defines: product ? { STUDIO: 1 } : {},
     depthWrite: false,
-    uniforms: { sun },
+    uniforms: {
+      sun,
+      shade: {value: pigment(product?.shade ?? 0x6b2904)},
+      glow: {value: pigment(product?.glow ?? 0xffad17)}
+    },
     vertexShader: `
       varying vec3 n, eye;
       varying float y;
@@ -80,7 +86,7 @@ export function mount(stage, sequence) {
     fragmentShader: `
       varying vec3 n,eye;
       varying float y;
-      uniform float sun;
+      uniform float sun; uniform vec3 shade, glow;
       float sheen(float x, float center, float w){
         float t=(x-center)/w;
         return exp(-t*t);
@@ -93,11 +99,19 @@ export function mount(stage, sequence) {
         float wall=1.-smoothstep(.80,.88,abs(x));
         float liquid=smoothstep(-1.26,-1.21,y-.09*x*x)*(1.-smoothstep(.27,.30,y));
         float warmth=.4+.42*cos(4.*x-1.2+sun)+.15*cos(9.*x+sun);
-        vec3 gold=mix(vec3(.42,.16,.015),vec3(1.,.68,.09),warmth);
+        #ifdef STUDIO
+          vec3 gold=mix(shade,glow,clamp(warmth,0.,1.));
+        #else
+          vec3 gold=mix(vec3(.42,.16,.015),vec3(1.,.68,.09),warmth);
+        #endif
         gold+=vec3(.16,.18,.035)*sheen(y,-1.14,.09);
         gold*=1.-.5*sheen(abs(x),.77,.06);
         float band=mix(.52+.35*cos(28.*x+sun),.5+.5*cos(45.*y+3.*x*x),smoothstep(1.15,1.26,-y)+smoothstep(.30,.38,y));
-        vec3 tint=mix(vec3(.42,.235,.09),vec3(.99,.875,.64),band);
+        #ifdef STUDIO
+          vec3 tint=mix(mix(shade,vec3(.37),.48),mix(glow,vec3(1.),.72),band);
+        #else
+          vec3 tint=mix(vec3(.42,.235,.09),vec3(.99,.875,.64),band);
+        #endif
         float filled=liquid*wall;
         vec3 col=mix(tint,gold,filled);
         float strip=.58*sheen(x,-.66+.11*sun,.041)+.45*sheen(x,.72+.06*sun,.022)+.22*sheen(x,-.43,.17);
@@ -164,7 +178,7 @@ export function mount(stage, sequence) {
   g.font = "145px Georgia";
   g.fillText("S É L A R", 600, 235);
   g.font = "italic 127px Georgia";
-  g.fillText("Senja", 600, 407);
+  g.fillText(product?.name ?? "Senja", 600, 407);
   g.font = "38px serif";
   g.fillText("E A U   D E   P A R F U M     5 0   M L", 600, 577);
   const map = new T.CanvasTexture(canvas);
@@ -180,11 +194,12 @@ export function mount(stage, sequence) {
   back.height = 512;
   const ink = back.getContext("2d");
   ink.textAlign = "center";
-  ink.fillStyle = "#ffedbe";
+  const bright = product && new T.Color(product.glow).g > .4;
+  ink.fillStyle = bright ? "#342416" : "#fff1cf";
   ink.font = "72px Georgia";
   ink.fillText("S É L A R", 384, 190);
   ink.font = "italic 54px Georgia";
-  ink.fillText("Senja", 384, 280);
+  ink.fillText(product?.name ?? "Senja", 384, 280);
   ink.font = "26px serif";
   ink.fillText("E A U   D E   P A R F U M", 384, 362);
   const mark = new T.CanvasTexture(back);
@@ -207,6 +222,45 @@ export function mount(stage, sequence) {
     dead = false,
     base = 8;
   const hero = stage.closest(".hero");
+  let manual = 0, desired = 0;
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)");
+  const controls = new AbortController();
+  if (product) {
+    const listen = (element, type, handler) =>
+      element.addEventListener(type, handler, {signal: controls.signal});
+    let drag = null;
+    listen(stage, "pointerdown", e => {
+      if (!e.isPrimary || e.button !== 0) return;
+      drag = {id: e.pointerId, x: e.clientX, angle: desired};
+      stage.classList.add("dragging");
+    });
+    listen(window, "pointermove", e => {
+      if (drag?.id !== e.pointerId) return;
+      desired = drag.angle + (e.clientX - drag.x) * 2 * Math.PI / stage.clientWidth;
+      request();
+    });
+    const finish = () => { drag = null; stage.classList.remove("dragging"); };
+    listen(window, "pointerup", finish);
+    listen(window, "pointercancel", finish);
+    listen(window, "blur", finish);
+    const turn = step => {
+      if (step) desired += step * Math.PI / 4;
+      else {
+        const offset = 2 * Math.PI * (target - .045 * Math.sin(2 * Math.PI * target));
+        desired = offset + Math.round((manual - offset) / (2 * Math.PI)) * 2 * Math.PI;
+      }
+      request();
+    };
+    sequence.querySelectorAll("[data-turn]").forEach(button =>
+      listen(button, "click", () => turn(+button.dataset.turn)));
+    listen(stage, "keydown", e => {
+      const keys = {ArrowLeft:-1, ArrowRight:1, Home:0};
+      if (!Object.hasOwn(keys, e.key)) return;
+      e.preventDefault();
+      turn(keys[e.key]);
+    });
+    listen(reduce, "change", scroll);
+  }
   function draw(time) {
     frame = 0;
     if (dead || !visible || document.hidden) return;
@@ -214,9 +268,16 @@ export function mount(stage, sequence) {
     last = time;
     current += (target - current) * (1 - Math.exp(-dt / 76));
     if (Math.abs(target - current) < 0.0003) current = target;
+    if (product && reduce.matches) { current = 0; manual = desired; }
+    manual += (desired - manual) * (1 - Math.exp(-dt / 48));
+    if (Math.abs(manual - desired) < .0003) manual = desired;
     const p = current,
       rise = Math.sin(Math.PI * p);
-    group.rotation.y = -Math.PI * 2 * (p - 0.045 * Math.sin(2 * Math.PI * p));
+    group.rotation.y = manual - Math.PI * 2 * (p - 0.045 * Math.sin(2 * Math.PI * p));
+    if (product) {
+      stage.style.setProperty("--rotation", group.rotation.y.toFixed(4));
+      stage.setAttribute("aria-valuenow", (Math.round(group.rotation.y*180/Math.PI)%360+360)%360);
+    }
     // Dolly toward the shoulders while maintaining the contact with the stone.
     const bloom = Math.pow(rise, 2.2);
     cap.position.y = 0.76 * bloom;
@@ -233,7 +294,7 @@ export function mount(stage, sequence) {
     sequence.style.setProperty("--progress", String(0.05 + 0.95 * p));
     r.render(scene, camera);
     sequence.classList.add("live");
-    if (current !== target) request();
+    if (current !== target || manual !== desired) request();
   }
   function request() {
     if (!frame && !dead && visible && !document.hidden)
@@ -241,6 +302,13 @@ export function mount(stage, sequence) {
   }
   function scroll() {
     const rect = sequence.getBoundingClientRect();
+    if (product) {
+      const panel = stage.closest(".studio");
+      const travel = Math.max(1, rect.height - panel.offsetHeight);
+      target = reduce.matches ? 0 : T.MathUtils.clamp((parseFloat(getComputedStyle(panel).top) - rect.top)/travel,0,1);
+      request();
+      return;
+    }
     const travel = rect.height - hero.offsetHeight;
     target = Math.max(
       0,
@@ -268,6 +336,7 @@ export function mount(stage, sequence) {
   }
   const resize = new ResizeObserver(size);
   resize.observe(stage);
+  if (product) resize.observe(sequence);
   const view = new IntersectionObserver(([entry]) => {
     visible = entry.isIntersecting;
     if (visible) scroll();
@@ -282,6 +351,7 @@ export function mount(stage, sequence) {
     window.removeEventListener("scroll", scroll);
     window.removeEventListener("resize", size);
     document.removeEventListener("visibilitychange", scroll);
+    controls.abort();
     resize.disconnect();
     view.disconnect();
     cancelAnimationFrame(frame);

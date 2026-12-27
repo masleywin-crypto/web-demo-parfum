@@ -40,3 +40,8 @@ Scroll Craft membaca posisi kartu katalog, panduan aroma, cerita, cabang, layana
 Transisi antar dokumen memakai CSS View Transitions pada browser yang mendukung navigasi satu origin. pageswap dan pagereveal memasangkan foto yang terlihat dengan nama transisi sesuai indeks parfum. Tanpa dukungan ini, tautan HTML tetap berfungsi. Pengaturan pengurangan gerak menonaktifkan koreografi scroll dan transisi sinematik.
 
 Uji dengan membuka koleksi, memilih Hangat, mengetik kopi, lalu membuka Bara. Kembali ke daftar dan periksa bahwa satu hasil masih tampil. Coba scroll dua arah, ganti ukuran, buka tas dan ulangi dengan preferensi pengurangan gerak.
+
+## Studio 3D
+Setiap detail menggunakan model Three.js dari hero. Geser horizontal untuk memutar, gunakan tombol kiri atau kanan untuk langkah 45°, dan tekan Home atau Tampak depan untuk mengembalikan label. Saat scroll, posisi manual ditambahkan ke putaran otomatis. Mode gerak terbatas mempertahankan kontrol manual. Jika WebGL atau latar tidak tersedia, pengunjung tetap bisa menggunakan foto dan kontrol belanja.
+
+profiles.js menyimpan dua warna cairan dan teks editorial dalam urutan catalog.js. public/studio.webp dan public/studio-2.webp berisi latar foto AI tanpa botol dalam grid 3 × 2 mengikuti urutan yang sama dengan koleksi. Model tetap memperlihatkan kemasan 50 ml saat ukuran perjalanan dipilih. Informasi aroma bersifat ilustrasi demo.

@@ -96,6 +96,7 @@ function show(initial = false) {
       )
       .join("") ||
     "<p>Belum ada aroma yang cocok. Coba kata lain atau pilih Semua.</p>";
+  if (full) $("#results").textContent = "Menampilkan " + document.querySelectorAll(".card").length + " dari " + items.length + " parfum";
   if (full && !initial) mountStory();
 }
 $("#filters").onclick = (e) => {
@@ -378,7 +379,7 @@ function connectBottle(event) {
   if (destination.origin !== location.origin) return;
   const links = document.querySelectorAll(".card, .related a");
   const match = [...links].find(a => a.pathname === destination.pathname);
-  const image = match?.querySelector(".tile") || $(".flacon .tile");
+  const image = match?.querySelector(".tile") || $(".flacon");
   if (!image) return;
   const box = image.getBoundingClientRect();
   if (box.bottom <= 76 || box.top >= innerHeight) return;
@@ -390,3 +391,23 @@ function connectBottle(event) {
 }
 window.addEventListener("pageswap", connectBottle);
 window.addEventListener("pagereveal", connectBottle);
+
+async function loadStudio() {
+  const viewer = $(".viewer");
+  const plate = $(".plate");
+  const scene = new Image();
+  const id = Number(detail.dataset.perfume);
+  scene.src = id < 6 ? "./studio.webp" : "./studio-2.webp";
+  try {
+    const [model] = await Promise.all([import("./model.js"), scene.decode()]);
+    plate.style.backgroundImage = 'url("' + scene.src + '")';
+    model.mount(viewer, $(".product-view"), {
+      name: items[id][0],
+      shade: Number(viewer.dataset.shade),
+      glow: Number(viewer.dataset.glow)
+    });
+  } catch {
+    $(".product-view").classList.remove("live");
+  }
+}
+if (detail) loadStudio();

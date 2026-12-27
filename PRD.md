@@ -26,3 +26,7 @@ F10. Dua belas parfum, dua ukuran, empat keluarga. Pertahankan indeks enam parfu
 
 ## Revisi 6 • Koreografi lintas halaman
 F13. Terapkan Scroll Craft dua arah pada lima halaman informasi dan dua belas detail. Jaga keterbacaan dan akses tombol. F14. Transisi navigasi bawaan dengan kesinambungan foto parfum dan header, tautan biasa sebagai cadangan. Hormati preferensi pengurangan gerak. Uji tautan langsung, tombol Kembali dan tas.
+
+## Revisi 7 • Studio parfum
+F15. Dua belas botol Three.js memakai geometri hero, warna cairan, latar dan label varian. Putar dengan sentuhan, tetikus dan keyboard. Scroll maju dan mundur menggerakkan model. Pertahankan putaran manual saat scroll, dukung kembali ke label depan, gerak terbatas dan foto cadangan.
+F16. Katalog berisi pengantar dan jumlah hasil. Setiap detail memuat kisah, tiga tahap aroma, pembanding dan panduan memilih ukuran. Foto dan model mengilustrasikan 50 ml.
