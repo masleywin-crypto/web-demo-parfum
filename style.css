@@ -1049,7 +1049,7 @@ nav [aria-current] { text-decoration:underline; text-underline-offset:6px }
 .product-view,.related>div,.families {
  display:grid;grid-template-columns:1fr 1fr;gap:3vw 7vw;margin-top:28px;align-items:center
 }
-.product-view>div {max-width:480px}
+.product-view>div:not(.flacon) {max-width:480px}
 .product-view h1 {font-size:clamp(56px,6vw,110px);font-style:italic}
 .product-view p {font-size:17px}
 .layers {display:flex;gap:16px;justify-content:space-between;border-block:1px solid #ccc4b6;padding:20px 0;margin:24px 0}
@@ -1063,7 +1063,93 @@ nav [aria-current] { text-decoration:underline; text-underline-offset:6px }
 @media(max-width:740px){
  .families,.product-view{grid-template-columns:1fr;gap:28px}
  .product-page {padding-top:24px}
- .product-view>.tile {width:min(100%,420px);margin:auto}
+ .product-view>.flacon {width:min(100%,420px);margin:auto}
  .layers dd {font-size:17px}
  .related h3 {font-size:22px}
+}
+
+.flacon {
+  overflow: hidden;
+  border-radius: 4px;
+}
+.layers > div { position: relative }
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition { navigation: auto }
+  header { view-transition-name: masthead }
+  ::view-transition-group(*) {
+    animation-duration: 520ms;
+    animation-timing-function: cubic-bezier(.22,.72,.16,1);
+  }
+  ::view-transition-old(root) {
+    animation: depart 230ms ease-out both;
+  }
+  ::view-transition-new(root) {
+    animation: arrive 430ms 90ms cubic-bezier(.22,.72,.16,1) both;
+  }
+  ::view-transition-group(masthead) { z-index: 2 }
+  @keyframes depart {
+    to { opacity: 0; transform: translateY(-2vh) scale(.98) }
+  }
+  @keyframes arrive {
+    from { opacity: 0; transform: translateY(4vh) scale(1.025) }
+  }
+  @supports not (view-transition-name: masthead) {
+    [data-page] main { animation: settle 400ms ease-out }
+    @keyframes settle { from { transform: translateY(18px) } }
+  }
+
+  /* Use local progress so the composition adapts to each screen and filter. */
+  .sc-ready [data-page] [data-sc-act] {
+    --unfold: clamp(0, calc(1.06 - var(--sc-p, .5) * 3), 1);
+    --drift: clamp(0, calc(var(--sc-p, .5) * 2 - 1), 1);
+  }
+  .sc-ready [data-page] .card .tile {
+    clip-path: inset(calc(12% * var(--unfold)) 0);
+    scale: calc(1 - .06 * var(--unfold));
+  }
+  .sc-ready [data-page] .card:nth-child(even) {
+    translate: 0 calc(23px * var(--unfold));
+  }
+  .sc-ready [data-page] #moods {
+    transform: translateY(calc(-32px * var(--drift)));
+  }
+  .sc-ready .families article {
+    transform: translateY(calc(40px * var(--unfold)));
+  }
+  .sc-ready .families article:nth-child(even) {
+    transform: translateY(calc(68px * var(--unfold)));
+  }
+  .sc-ready [data-page] #cabang + section h2,
+  .sc-ready [data-page] .faq h2 {
+    transform: translateX(calc(-4% * var(--unfold)));
+  }
+  .sc-ready [data-page] .faq details {
+    transform: translateY(calc(24px * var(--unfold)));
+  }
+
+  /* A slow push towards the label, then a line under each fragrance note. */
+  .sc-ready .flacon .tile {
+    transform: scale(calc(1 + .2 * var(--drift)));
+    transform-origin: 50% 58%;
+  }
+  .sc-ready .layers > div:nth-child(2) { --offset: .11 }
+  .sc-ready .layers > div:nth-child(3) { --offset: .22 }
+  .sc-ready .layers > div::after {
+    content: "";
+    position: absolute;
+    inset: auto 0 -21px;
+    height: 2px;
+    background: #93612f;
+    transform-origin: left;
+    transform: scaleX(clamp(0, calc((var(--sc-p, 1) - .16 - var(--offset, 0)) * 5), 1));
+  }
+  .sc-ready .related a {
+    transform: translateY(calc(48px * var(--unfold)));
+  }
+  .sc-ready .related a:last-child {
+    transform: translateY(calc(84px * var(--unfold)));
+  }
+  .sc-ready .related .tile {
+    clip-path: inset(0 calc(12% * var(--unfold)));
+  }
 }

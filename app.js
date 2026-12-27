@@ -47,7 +47,18 @@ $("#search").onclick = () => location.href="koleksi.html?cari";
 if($("#products")){
 const input=$("#finder input");
 const full=document.body.dataset.page==="koleksi";
-function show() {
+const saved = history.state?.selarCatalog;
+if (saved) {
+  filter = saved.filter;
+  input.value = saved.query;
+}
+function show(initial = false) {
+  if (!initial) {
+    history.replaceState({
+      ...history.state,
+      selarCatalog: { filter, query: input.value }
+    }, "");
+  }
   const q = input.value.toLowerCase().trim();
   $("#filters").innerHTML = ["Semua", "Segar", "Floral", "Hangat", "Kayu"]
     .map(
@@ -66,7 +77,7 @@ function show() {
       .map(([name, f, a, b, c, n], i) =>
         (full || [0,1,2,6,8,11].includes(i) || q || filter !== "Semua") && (filter === "Semua" || filter === f) &&
         [name, f, a, b, c].join(" ").toLowerCase().includes(q)
-          ? '<a class="card" href="' + url(i) + '" data-id="' +
+          ? '<a class="card" ' + (full ? 'data-sc-act="flow" ' : '') + 'href="' + url(i) + '" data-id="' +
             i +
             '">' +
             tile(i) +
@@ -85,6 +96,7 @@ function show() {
       )
       .join("") ||
     "<p>Belum ada aroma yang cocok. Coba kata lain atau pilih Semua.</p>";
+  if (full && !initial) mountStory();
 }
 $("#filters").onclick = (e) => {
   if (e.target.tagName === "BUTTON") {
@@ -93,10 +105,10 @@ $("#filters").onclick = (e) => {
     $("#filters .active").focus({ preventScroll: true });
   }
 };
-input.oninput=show;
+input.oninput=()=>show();
 $("#finder button").onclick=()=>{ input.value=""; show();input.focus() };
-if(full){$("#finder").hidden=false;if(location.search.includes("cari"))input.focus()}
-show();
+if(full){$("#finder").hidden=false;if(!saved && location.search.includes("cari"))input.focus()}
+show(true);
 }
 if($("#moods")) $("#moods").innerHTML = items.map((p,i)=>`<a href="${url(i)}">${p[6]} →</a>`).join("");
 const detail=$("[data-perfume]");
@@ -349,3 +361,32 @@ if($("#prev")){ $("#prev").onclick = () => showStory(-1);
 $("#next").onclick = () => showStory(1);
 showStory(0);
 }
+
+// Match just the visible bottle on either side of a same-origin navigation.
+// Avoid naming all catalog images, which would animate unrelated products.
+function connectBottle(event) {
+  const transition = event.viewTransition;
+  if (!transition) return;
+  if (motion.matches) {
+    transition.skipTransition();
+    return;
+  }
+  const leaving = event.type === "pageswap";
+  const other = leaving ? event.activation?.entry : window.navigation?.activation?.from;
+  if (!other?.url) return;
+  const destination = new URL(other.url);
+  if (destination.origin !== location.origin) return;
+  const links = document.querySelectorAll(".card, .related a");
+  const match = [...links].find(a => a.pathname === destination.pathname);
+  const image = match?.querySelector(".tile") || $(".flacon .tile");
+  if (!image) return;
+  const box = image.getBoundingClientRect();
+  if (box.bottom <= 76 || box.top >= innerHeight) return;
+  const id = match ? items.findIndex((_, i) => match.getAttribute("href") === url(i))
+                   : Number(detail.dataset.perfume);
+  image.style.viewTransitionName = "bottle-" + id;
+  const clear = () => image.style.removeProperty("view-transition-name");
+  (leaving ? transition.finished : transition.ready).then(clear, clear);
+}
+window.addEventListener("pageswap", connectBottle);
+window.addEventListener("pagereveal", connectBottle);

@@ -23,3 +23,6 @@ F9. Empat bagian setelah panduan mengikuti posisi scroll dua arah tanpa pin tamb
 
 ## Revisi 5 • Multi-page
 F10. Dua belas parfum, dua ukuran, empat keluarga. Pertahankan indeks enam parfum lama. F11. Beranda panjang, koleksi, panduan suasana, cerita, cabang, layanan, dan 12 halaman detail statis dengan tautan langsung. F12. Tas dan hadiah mengikuti perjalanan antarhalaman. Uji refresh, navigasi, pencarian, filter dan draf.
+
+## Revisi 6 • Koreografi lintas halaman
+F13. Terapkan Scroll Craft dua arah pada lima halaman informasi dan dua belas detail. Jaga keterbacaan dan akses tombol. F14. Transisi navigasi bawaan dengan kesinambungan foto parfum dan header, tautan biasa sebagai cadangan. Hormati preferensi pengurangan gerak. Uji tautan langsung, tombol Kembali dan tas.

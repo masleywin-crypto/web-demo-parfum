@@ -33,3 +33,10 @@ Di app.js, facts menghitung jumlah parfum, keluarga aroma, nuansa unik dan kombi
 
 ## Halaman statis
 Vite membaca index.html dan catalog.js melalui vite.config.js saat dijalankan. Lima halaman utama lain dan 12 detail parfum dibuat ulang otomatis di root proyek. Jangan edit HTML hasil generasi. Ubah bagian yang ditandai komentar section di index.html atau templat di vite.config.js, lalu mulai ulang server. Semua 18 halaman masuk ke dist. Tautan relatif mendukung subdirektori tanpa konfigurasi routing. Beranda menampilkan enam pilihan, termasuk Sagara, Bara dan Purnama. Filter keluarga mencakup semua parfum. Untuk mencari seluruh produk buka koleksi.html.
+
+## Gerak dan navigasi
+Scroll Craft membaca posisi kartu katalog, panduan aroma, cerita, cabang, layanan, dan semua halaman parfum. Di halaman detail, pembesaran foto mengikuti scroll. Tiga garis di bawah nuansa aroma bergerak secara berurutan. Kartu baru setelah filter mendapatkan timeline baru. Tombol Kembali memulihkan filter dan kata pencarian melalui history.state.
+
+Transisi antar dokumen memakai CSS View Transitions pada browser yang mendukung navigasi satu origin. pageswap dan pagereveal memasangkan foto yang terlihat dengan nama transisi sesuai indeks parfum. Tanpa dukungan ini, tautan HTML tetap berfungsi. Pengaturan pengurangan gerak menonaktifkan koreografi scroll dan transisi sinematik.
+
+Uji dengan membuka koleksi, memilih Hangat, mengetik kopi, lalu membuka Bara. Kembali ke daftar dan periksa bahwa satu hasil masih tampil. Coba scroll dua arah, ganti ukuran, buka tas dan ulangi dengan preferensi pengurangan gerak.
