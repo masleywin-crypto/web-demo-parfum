@@ -1,0 +1,345 @@
+const $ = (s) => document.querySelector(s);
+const items = [
+  [
+    "Senja",
+    "Hangat",
+    "Bergamot",
+    "Kamboja",
+    "Amber",
+    329,
+    "Sore yang tenang",
+    "Kamboja yang lembut bertemu hangatnya amber saat matahari turun.",
+  ],
+  [
+    "Embun",
+    "Segar",
+    "Limau",
+    "Teh hijau",
+    "Musk",
+    299,
+    "Pagi selepas hujan",
+    "Segarnya limau membuka jalan bagi teh hijau yang ringan dan bersih.",
+  ],
+  [
+    "Laras",
+    "Floral",
+    "Pir",
+    "Mawar",
+    "Vanila",
+    319,
+    "Makan malam romantis",
+    "Kelopak mawar dan buah pir berpadu dengan sentuhan akhir vanila.",
+  ],
+  [
+    "Rimba",
+    "Kayu",
+    "Lada hitam",
+    "Cedar",
+    "Nilam",
+    349,
+    "Jalan di hutan",
+    "Rempah tajam dan kayu cedar menyisakan jejak tanah basah.",
+  ],
+  [
+    "Aruna",
+    "Floral",
+    "Jeruk",
+    "Neroli",
+    "Cendana",
+    319,
+    "Siang penuh energi",
+    "Kulit jeruk yang cerah bertemu bunga neroli dan cendana lembut.",
+  ],
+  [
+    "Kabut",
+    "Segar",
+    "Garam laut",
+    "Sage",
+    "Musk",
+    299,
+    "Liburan di pantai",
+    "Aroma asin angin laut melunak menjadi sage dan musk yang bersih.",
+  ],
+];
+const money = (n) => "Rp" + (n * 1000).toLocaleString("id-ID");
+const price = (id, size) =>
+  size == 50 ? items[id][5] : Math.round(items[id][5] * 0.3);
+const tile = (id) =>
+  '<span class="tile" role="img" aria-label="Botol ' +
+  items[id][0] +
+  '" style="background-position:' +
+  (id % 3) * 50 +
+  "% " +
+  (id > 2 ? 100 : 0) +
+  '%"></span>';
+let filter = "Semua",
+  cart = {},
+  gift = false,
+  dispose;
+const modal = $("dialog"),
+  body = $("#content");
+try {
+  for (const [key, n] of Object.entries(
+    JSON.parse(localStorage.getItem("selar")),
+  ))
+    if (/^[0-5]-(10|50)$/.test(key) && Number.isInteger(n) && n > 0 && n <= 99)
+      cart[key] = n;
+} catch {}
+function save() {
+  $("#count").textContent = Object.values(cart).reduce((a, b) => a + b, 0);
+  $("#bag").setAttribute(
+    "aria-label",
+    "Tas belanja " + $("#count").textContent,
+  );
+  try {
+    localStorage.setItem("selar", JSON.stringify(cart));
+  } catch {}
+}
+save();
+function open(html) {
+  dispose?.();
+  dispose = null;
+  body.innerHTML = html;
+  if (!modal.open) modal.showModal();
+  modal.scrollTop = 0;
+  $("#close").focus({ preventScroll: true });
+}
+modal.onclose = () => {
+  dispose?.();
+  dispose = null;
+};
+$("#close").onclick = () => modal.close();
+modal.onclick = (e) => {
+  if (e.target === modal) modal.close();
+};
+function show() {
+  const q = $("input").value.toLowerCase().trim();
+  $("#filters").innerHTML = ["Semua", "Segar", "Floral", "Hangat", "Kayu"]
+    .map(
+      (f) =>
+        '<button class="' +
+        (filter === f ? "active" : "") +
+        '" aria-pressed="' +
+        (filter === f) +
+        '">' +
+        f +
+        "</button>",
+    )
+    .join("");
+  $("#products").innerHTML =
+    items
+      .map(([name, f, a, b, c, n], i) =>
+        (filter === "Semua" || filter === f) &&
+        [name, f, a, b, c].join(" ").toLowerCase().includes(q)
+          ? '<button class="card" data-id="' +
+            i +
+            '">' +
+            tile(i) +
+            '<b aria-hidden="true">+</b><h3>' +
+            name +
+            "</h3><p>" +
+            a +
+            " · " +
+            b +
+            " · " +
+            c +
+            "</p>" +
+            money(n) +
+            " / 50 ml</button>"
+          : "",
+      )
+      .join("") ||
+    "<p>Belum ada aroma yang cocok. Coba kata lain atau pilih Semua.</p>";
+}
+$("#filters").onclick = (e) => {
+  if (e.target.tagName === "BUTTON") {
+    filter = e.target.textContent;
+    show();
+    $("#filters .active").focus({ preventScroll: true });
+  }
+};
+$("#products").onclick = (e) => {
+  let card = e.target.closest(".card");
+  if (card) product(+card.dataset.id);
+};
+$("#search").onclick = () => {
+  $("#finder").hidden = false;
+  filter = "Semua";
+  show();
+  $("#koleksi").scrollIntoView();
+  $("input").focus({ preventScroll: true });
+};
+$("input").oninput = show;
+$("#finder button").onclick = () => {
+  $("input").value = "";
+  $("#finder").hidden = true;
+  show();
+};
+$("#moods").innerHTML = items
+  .map((p, i) => '<button data-id="' + i + '">' + p[6] + " →</button>")
+  .join("");
+$("#moods").onclick = (e) => {
+  if (e.target.dataset.id) product(+e.target.dataset.id);
+};
+show();
+function product(i) {
+  let [name, f, a, b, c, n, m, d] = items[i],
+    size = 50;
+  open(
+    '<div class="detail">' +
+      tile(i) +
+      '<div class="inner"><div class="eyebrow">Eau de parfum · ' +
+      f +
+      "</div><h2>" +
+      name +
+      "</h2><p>" +
+      d +
+      "</p><p>Awal · " +
+      a +
+      "<br>Tengah · " +
+      b +
+      "<br>Dasar · " +
+      c +
+      '</p><button class="opt">10 ml</button> <button class="opt active">50 ml</button><button class="cta"></button></div></div>',
+  );
+  const update = () => {
+    $(".inner .cta").textContent = "Masukkan tas · " + money(price(i, size));
+  };
+  update();
+  body.querySelectorAll(".opt").forEach(
+    (el) =>
+      (el.onclick = () => {
+        $(".opt.active").classList.remove("active");
+        el.classList.add("active");
+        size = parseInt(el.textContent);
+        update();
+      }),
+  );
+  $(".inner .cta").onclick = () => {
+    const k = i + "-" + size;
+    cart[k] = Math.min(99, (cart[k] || 0) + 1);
+    save();
+    basket();
+  };
+}
+function basket() {
+  let lines = [],
+    total = 0;
+  const rows = Object.entries(cart)
+    .map(([k, n]) => {
+      let [id, size] = k.split("-"),
+        name = items[id][0] + " " + size + " ml",
+        amount = price(id, size) * n;
+      total += amount;
+      lines.push(n + " × " + name + " — " + money(amount));
+      return (
+        '<div class="bagrow">' +
+        tile(id) +
+        "<div>" +
+        name +
+        "<br>" +
+        money(amount) +
+        '</div><div class="qty"><button data-k="' +
+        k +
+        '" data-d="-1" aria-label="Kurangi ' +
+        name +
+        '">−</button>' +
+        n +
+        '<button data-k="' +
+        k +
+        '" data-d="1" aria-label="Tambah ' +
+        name +
+        '" ' +
+        (n >= 99 ? "disabled" : "") +
+        ">+</button></div></div>"
+      );
+    })
+    .join("");
+  if (!rows) {
+    gift = false;
+    open(
+      '<div class="inner"><h2>Tas belanja</h2><p>Tasmu masih kosong.</p><a class="cta" href="#koleksi">Jelajahi koleksi</a></div>',
+    );
+    $(".inner a").onclick = () => modal.close();
+    return;
+  }
+  if (gift) {
+    total += 25;
+    lines.push("Kotak hadiah + kartu · Rp25.000");
+  }
+  open(
+    '<div class="inner"><h2>Tas belanja</h2>' +
+      rows +
+      '<p><label><input type="checkbox" ' +
+      (gift ? "checked" : "") +
+      "> Kotak hadiah dan kartu (+Rp25.000)</label></p><h3>Subtotal " +
+      money(total) +
+      '</h3><p>Belum termasuk ongkir. Demo ini hanya membuat draf, tanpa transaksi.</p><button class="cta">Salin draf pesanan</button><p role="status"></p></div>',
+  );
+  body.querySelectorAll("[data-k]").forEach(
+    (el) =>
+      (el.onclick = () => {
+        let key = el.dataset.k;
+        cart[key] += Number(el.dataset.d);
+        if (!cart[key]) delete cart[key];
+        save();
+        basket();
+      }),
+  );
+  $(".inner input").onchange = (e) => {
+    gift = e.target.checked;
+    basket();
+  };
+  $(".inner .cta").onclick = async () => {
+    const txt = [
+      "Draf demo SÉLAR",
+      ...lines,
+      "Subtotal " + money(total) + " (di luar ongkir)",
+    ].join("\n");
+    const status = $("[role=status]");
+    try {
+      await navigator.clipboard.writeText(txt);
+      status.textContent = "Draf tersalin.";
+    } catch {
+      status.innerHTML =
+        '<textarea readonly rows="6" aria-label="Salin draf secara manual"></textarea>';
+      status.firstChild.value = txt;
+      status.firstChild.select();
+    }
+  };
+}
+$("#bag").onclick = $("#giftLink").onclick = basket;
+$("#menu").onclick = () =>
+  $("#menu").setAttribute("aria-expanded", $("nav").classList.toggle("open"));
+$("header").onclick = (e) => {
+  if (e.target.closest("a,button") !== $("#menu")) {
+    $("nav").classList.remove("open");
+    $("#menu").setAttribute("aria-expanded", "false");
+  }
+};
+const region = $("#region");
+region.onchange = () => {
+  let days = ["1–2", "2–4", "3–5", "4–7"][region.selectedIndex];
+  $("#estimate").textContent = days
+    ? "Estimasi " + days + " hari kerja setelah pemrosesan (simulasi)."
+    : "Di luar area demo. Ketersediaan pengiriman belum dikonfirmasi.";
+};
+region.onchange();
+$("#view").onclick = async () => {
+  open(
+    '<div class="viewer"><h2>Senja</h2><div id="stage">Memuat model 3D…</div><p>Geser untuk memutar botol</p><div class="controls"><button aria-label="Putar kiri">←</button><button>Atur ulang</button><button aria-label="Putar kanan">→</button></div><button class="cta" style="margin-top:16px">Lihat Senja →</button></div>',
+  );
+  $(".viewer .cta").onclick = () => product(0);
+  const stage = $("#stage");
+  try {
+    let m = await import("./model.js");
+    if (stage.isConnected && modal.open) dispose = m.mount(stage);
+  } catch {
+    if (stage.isConnected) {
+      stage.innerHTML = tile(0);
+      $(".viewer p").textContent =
+        "Tampilan 3D tidak tersedia. Foto Senja ditampilkan.";
+      $(".controls").remove();
+    }
+  }
+};
