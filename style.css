@@ -637,33 +637,7 @@ input[type="checkbox"] {
   background: radial-gradient(ellipse, #81430f70, transparent 70%);
   z-index: -1;
 }
-.cue {
-  display: none;
-  position: absolute;
-  bottom: 5%;
-  left: 7%;
-  align-items: center;
-  gap: 12px;
-  font-size: 11px;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-}
-.live .cue {
-  display: flex;
-}
-.cue span {
-  width: 48px;
-  height: 2px;
-  background: #34240936;
-}
-.cue span:after {
-  content: "";
-  display: block;
-  background: #302617;
-  height: 100%;
-  transform-origin: left;
-  transform: scaleX(var(--progress, 0.05));
-}
+
 @media (max-width: 740px) {
   .sequence {
     --height: clamp(700px, 100svh - 62px, 900px);
@@ -688,20 +662,158 @@ input[type="checkbox"] {
   .intro a {
     pointer-events: auto;
   }
-  .live .cue {
-    display: none;
-  }
 }
 /* Keep the scene full-height on portrait tablets while reserving room for the copy. */
-@media (min-width:741px) {
-  .sequence.moving {--height:max(510px,100svh - 76px)}
+@media (min-width: 741px) {
+  .sequence.moving {
+    --height: max(510px, 100svh - 76px);
+  }
 }
-@media (min-width:741px) and (max-aspect-ratio: 6/5) {
-  .moving .hero {align-items:flex-start;background:#f7edda}
-  .moving .intro {width:100%;padding:5svh 7% 0}
-  .moving h1 {font-size:clamp(56px,7.3svh,88px);margin:2svh 0}
-  .moving .intro p {margin:1.5svh 0 2svh;max-width:32em}
-  .moving .photo {top:max(320px,38%);mask-image:linear-gradient(transparent,#000 10%);background-position:85% center;background-size:cover}
-  .moving #stage {width:74%;left:57%}
-  .live .cue {display:none}
+@media (min-width: 741px) and (max-aspect-ratio: 6/5) {
+  .moving .hero {
+    align-items: flex-start;
+    background: #f7edda;
+  }
+  .moving .intro {
+    width: 100%;
+    padding: 5svh 7% 0;
+  }
+  .moving h1 {
+    font-size: clamp(56px, 7.3svh, 88px);
+    margin: 2svh 0;
+  }
+  .moving .intro p {
+    margin: 1.5svh 0 2svh;
+    max-width: 32em;
+  }
+  .moving .photo {
+    top: max(320px, 38%);
+    mask-image: linear-gradient(transparent, #000 10%);
+    background-position: 85% center;
+    background-size: cover;
+  }
+  .moving #stage {
+    width: 74%;
+    left: 57%;
+  }
+}
+.sequence {
+  --change: 0;
+  --turn: 0;
+  --bloom: 0;
+  --travel: clamp(720px, 135svh, 1400px);
+}
+.chapters {
+  display: grid;
+  overflow: clip;
+}
+.opening,
+.notes {
+  grid-area: 1/1;
+}
+.opening {
+  transform: translateY(calc(-100% * var(--change)));
+}
+.notes {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  transform: translateY(calc(100% * (1 - var(--change))));
+}
+.notes h2 {
+  font-size: clamp(78px, 10vw, 175px);
+}
+.notes p {
+  max-width: 22em;
+}
+.intro {
+  z-index: 2;
+}
+.petal {
+  position: absolute;
+  width: 14%;
+  pointer-events: none;
+  opacity: 0;
+}
+.live .petal {
+  opacity: clamp(0, calc(var(--bloom) * 3 - 0.32), 1);
+  filter: drop-shadow(4px 10px 9px #703a1226);
+}
+.far {
+  left: 49%;
+  top: 38%;
+  transform: translate(calc(-48% * var(--bloom)), calc(-123% * var(--bloom)))
+    rotate(calc(-95deg * var(--turn)));
+}
+.near {
+  width: 18%;
+  right: 4%;
+  bottom: 8%;
+  transform: translate(calc(-38% * var(--bloom)), calc(-18% * var(--bloom)))
+    rotate(calc(132deg * var(--turn)));
+}
+.live .photo {
+  background-size: calc(100% + 4% * var(--bloom)) 100%;
+}
+.faq .cta {
+  margin-top: 30px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .sc-ready [data-sc-in]:not(.sc-in):not(:focus-within) {
+    opacity: 0;
+    transform: translateY(26px);
+  }
+  .sc-ready [data-sc-in],
+  .sc-ready [data-sc-stagger] > * {
+    transition:
+      transform 0.75s cubic-bezier(0.2, 0.7, 0.2, 1),
+      opacity 0.55s;
+  }
+  .sc-ready [data-sc-stagger] > :not(.sc-in):not(:focus-within) {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  .card .tile {
+    transition: transform 0.5s;
+  }
+  .card:hover .tile {
+    transform: translateY(-6px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .still {
+    clip-path: none !important;
+  }
+}
+@media (max-width: 740px), (max-aspect-ratio: 6/5) {
+  .live .photo {
+    background-size: cover;
+  }
+  .far {
+    width: 22%;
+    left: 19%;
+    top: 64%;
+  }
+  .near {
+    width: 28%;
+    right: 0;
+    bottom: 5%;
+  }
+  .notes h2 {
+    font-size: clamp(64px, 10svh, 91px);
+  }
+  .notes p {
+    margin: 8px 0 16px;
+  }
+}
+@media (max-width: 740px) {
+  .sequence {
+    --travel: 105svh;
+  }
+  .notes p {
+    font-size: 14px;
+  }
+  .notes h2 {
+    font-size: 64px;
+  }
 }

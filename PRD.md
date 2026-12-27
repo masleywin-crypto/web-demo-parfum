@@ -12,3 +12,6 @@ HTML, CSS, JavaScript statis. Three.js dimuat otomatis bersama hero. Data merek,
 - F4 tambah, gabung, ubah, hapus, pulihkan tas dan salin draf tanpa mengirim.
 - F5 pilih wilayah dan lihat estimasi, baca FAQ.
 Uji browser lokal dan catat batas verifikasi di README.
+
+## Revisi 3 • Scroll Craft
+Pertahankan F1–F5. Sinkronkan portret Senja dengan putaran, pembukaan tutup, bunga dan deskripsi aroma. Gulir balik memulihkan tampilan pertama. Katalog dan cerita tetap tersedia dengan gerak terbatas. Tanpa layanan berbayar atau data tambahan.

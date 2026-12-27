@@ -1,3 +1,4 @@
+import "./.agents/skills/scroll-craft/engine/scrollcraft.js";
 const $ = (s) => document.querySelector(s);
 const items = [
   [
@@ -329,6 +330,7 @@ async function prepareHero() {
   const token = ++revision;
   unmount?.();
   unmount = null;
+  sequence.style.removeProperty("--change");
   sequence.classList.remove("live", "moving");
   if (motion.matches) return;
   sequence.classList.add("moving");
@@ -348,3 +350,15 @@ async function prepareHero() {
 }
 motion.addEventListener("change", prepareHero);
 prepareHero();
+
+let runtime;
+function mountStory() {
+  runtime?.destroy();
+  runtime = motion.matches
+    ? null
+    : window.ScrollCraft.mount(document.querySelector("main"));
+}
+motion.addEventListener("change", mountStory);
+mountStory();
+const layoutObserver = new ResizeObserver(() => runtime?.layout());
+layoutObserver.observe($("main"));

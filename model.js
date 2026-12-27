@@ -117,7 +117,23 @@ export function mount(stage, sequence) {
     ],
     { color: 0xe9af54, roughness: 0.17, metalness: 1 },
   );
-  lathe(
+  const nozzle = lathe(
+    [
+      [0, 0.73],
+      [0.22, 0.73],
+      [0.22, 1.06],
+      [0.2, 1.09],
+      [0, 1.09],
+    ],
+    { color: 0xe4b568, metalness: 1, roughness: 0.22 },
+  );
+  add(
+    new T.CylinderGeometry(0.052, 0.052, 0.03, 24),
+    new T.MeshStandardMaterial({ color: 0x21150c }),
+    0.96,
+  ).rotation.x = Math.PI / 2;
+  group.children.at(-1).position.z = 0.22;
+  const cap = lathe(
     [
       [0, 0.69],
       [0.6, 0.69],
@@ -202,9 +218,16 @@ export function mount(stage, sequence) {
       rise = Math.sin(Math.PI * p);
     group.rotation.y = -Math.PI * 2 * (p - 0.045 * Math.sin(2 * Math.PI * p));
     // Dolly toward the shoulders while maintaining the contact with the stone.
-    const distance = base * (1 - 0.084 * rise);
+    const bloom = Math.pow(rise, 2.2);
+    cap.position.y = 0.76 * bloom;
+    const distance =
+      base * (1 - 0.055 * Math.sin(p * Math.PI * 2) + 0.18 * bloom);
+    const change = T.MathUtils.smoothstep(p, 0.12, 0.36);
+    sequence.style.setProperty("--change", change);
+    sequence.style.setProperty("--bloom", bloom);
+    sequence.style.setProperty("--turn", p);
     camera.position.set(0, 0.55 + 0.75 * rise, distance);
-    camera.lookAt(0, -0.12 - 0.15 * rise, 0);
+    camera.lookAt(0, -0.12 + 0.27 * bloom, 0);
     sun.value = rise;
     light.position.x = -3 + 5 * rise;
     sequence.style.setProperty("--progress", String(0.05 + 0.95 * p));

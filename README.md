@@ -24,3 +24,6 @@ Build produksi berhasil. F1 hingga F5 diuji pada Chromium dengan viewport 390, 7
 Untuk uji ulang, gulir perlahan hingga sisi belakang lalu label depan kembali terlihat, gulir balik ke awal dan pilih Senja 10 ml, tambah sampai dua unit, muat ulang dan pilih kotak hadiah. Subtotal seharusnya Rp223.000. Salin draf dan kurangi sampai kosong. Filter Segar menghasilkan dua parfum. Pencarian mawar menghasilkan Laras. Pilih Bali untuk estimasi 3–5 hari kerja. Buka FAQ.
 
 Sebelum penggunaan komersial ganti seluruh identitas fiktif, visual, harga dan ketentuan dengan data bisnis yang disetujui. Bayu mengatur hosting dan integrasi produksi.
+
+## Scroll Craft
+Skill dan runtime lokal dari [nateherkai/scroll-craft](https://github.com/nateherkai/scroll-craft/tree/75d81f74e83692add18cd7a8a8e078b8a887a579) disimpan di .agents/skills/scroll-craft beserta lisensi MIT. Pertahankan direktori tersembunyi ini saat menyalin kode. Vite membundel engine/scrollcraft.js untuk transisi katalog, panduan, cerita dan layanan. Tidak perlu akun tambahan, API gambar, atau proses instalasi skill terpisah untuk menjalankan website. Kode Three.js pada model.js mengatur rotasi, gerak tutup, cahaya dan kamera. Dua lapisan foto flower.webp mengikuti variabel CSS --bloom dan --turn. Uji arah balik, posisi tengah, navigasi ke katalog dan mode gerak terbatas setelah mengganti ukuran aset.
