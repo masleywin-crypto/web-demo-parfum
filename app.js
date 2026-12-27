@@ -1,101 +1,37 @@
 import "./.agents/skills/scroll-craft/engine/scrollcraft.js";
 const $ = (s) => document.querySelector(s);
-const items = [
-  [
-    "Senja",
-    "Hangat",
-    "Bergamot",
-    "Kamboja",
-    "Amber",
-    329,
-    "Sore yang tenang",
-    "Kamboja yang lembut bertemu hangatnya amber saat matahari turun.",
-  ],
-  [
-    "Embun",
-    "Segar",
-    "Limau",
-    "Teh hijau",
-    "Musk",
-    299,
-    "Pagi selepas hujan",
-    "Segarnya limau membuka jalan bagi teh hijau yang ringan dan bersih.",
-  ],
-  [
-    "Laras",
-    "Floral",
-    "Pir",
-    "Mawar",
-    "Vanila",
-    319,
-    "Makan malam romantis",
-    "Kelopak mawar dan buah pir berpadu dengan sentuhan akhir vanila.",
-  ],
-  [
-    "Rimba",
-    "Kayu",
-    "Lada hitam",
-    "Cedar",
-    "Nilam",
-    349,
-    "Jalan di hutan",
-    "Rempah tajam dan kayu cedar menyisakan jejak tanah basah.",
-  ],
-  [
-    "Aruna",
-    "Floral",
-    "Jeruk",
-    "Neroli",
-    "Cendana",
-    319,
-    "Siang penuh energi",
-    "Kulit jeruk yang cerah bertemu bunga neroli dan cendana lembut.",
-  ],
-  [
-    "Kabut",
-    "Segar",
-    "Garam laut",
-    "Sage",
-    "Musk",
-    299,
-    "Liburan di pantai",
-    "Aroma asin angin laut melunak menjadi sage dan musk yang bersih.",
-  ],
-];
-const money = (n) => "Rp" + (n * 1000).toLocaleString("id-ID");
-const price = (id, size) =>
-  size == 50 ? items[id][5] : Math.round(items[id][5] * 0.3);
-const tile = (id) =>
-  '<span class="tile" role="img" aria-label="Botol ' +
-  items[id][0] +
-  '" style="background-position:' +
-  (id % 3) * 50 +
-  "% " +
-  (id > 2 ? 100 : 0) +
-  '%"></span>';
+import {items,money,price,tile,url} from "./catalog.js";
 let filter = "Semua",
   cart = {},
   gift = false;
 const modal = $("dialog"),
   body = $("#content");
+function restore(){
+cart={};gift=false;
 try {
+  gift=sessionStorage.getItem("gift")==="yes";
   for (const [key, n] of Object.entries(
     JSON.parse(localStorage.getItem("selar")),
   ))
-    if (/^[0-5]-(10|50)$/.test(key) && Number.isInteger(n) && n > 0 && n <= 99)
+    if (/^([0-9]|1[01])-(10|50)$/.test(key) && Number.isInteger(n) && n > 0 && n <= 99)
       cart[key] = n;
 } catch {}
-function save() {
+syncCount();}
+function syncCount() {
   $("#count").textContent = Object.values(cart).reduce((a, b) => a + b, 0);
   $("#bag").setAttribute(
     "aria-label",
     "Tas belanja " + $("#count").textContent,
   );
+}
+function save(){syncCount();
   try {
+    sessionStorage.setItem("gift",gift?"yes":"no");
     localStorage.setItem("selar", JSON.stringify(cart));
   } catch {}
 }
-save();
+restore();
+window.addEventListener("pageshow",()=>{restore();if(modal.open)modal.close()});
 function open(html) {
   body.innerHTML = html;
   if (!modal.open) modal.showModal();
@@ -107,8 +43,12 @@ $("#close").onclick = () => modal.close();
 modal.onclick = (e) => {
   if (e.target === modal) modal.close();
 };
+$("#search").onclick = () => location.href="koleksi.html?cari";
+if($("#products")){
+const input=$("#finder input");
+const full=document.body.dataset.page==="koleksi";
 function show() {
-  const q = $("input").value.toLowerCase().trim();
+  const q = input.value.toLowerCase().trim();
   $("#filters").innerHTML = ["Semua", "Segar", "Floral", "Hangat", "Kayu"]
     .map(
       (f) =>
@@ -117,20 +57,20 @@ function show() {
         '" aria-pressed="' +
         (filter === f) +
         '">' +
-        f +
+        (f==="Semua" && !full ? "Pilihan" : f) +
         "</button>",
     )
     .join("");
   $("#products").innerHTML =
     items
       .map(([name, f, a, b, c, n], i) =>
-        (filter === "Semua" || filter === f) &&
+        (full || [0,1,2,6,8,11].includes(i) || q || filter !== "Semua") && (filter === "Semua" || filter === f) &&
         [name, f, a, b, c].join(" ").toLowerCase().includes(q)
-          ? '<button class="card" data-id="' +
+          ? '<a class="card" href="' + url(i) + '" data-id="' +
             i +
             '">' +
             tile(i) +
-            '<b aria-hidden="true">+</b><h3>' +
+            '<b aria-hidden="true">→</b><h3>' +
             name +
             "</h3><p>" +
             a +
@@ -140,7 +80,7 @@ function show() {
             c +
             "</p>" +
             money(n) +
-            " / 50 ml</button>"
+            " / 50 ml</a>"
           : "",
       )
       .join("") ||
@@ -148,69 +88,36 @@ function show() {
 }
 $("#filters").onclick = (e) => {
   if (e.target.tagName === "BUTTON") {
-    filter = e.target.textContent;
+    filter = e.target.textContent === "Pilihan" ? "Semua" : e.target.textContent;
     show();
     $("#filters .active").focus({ preventScroll: true });
   }
 };
-$("#products").onclick = (e) => {
-  let card = e.target.closest(".card");
-  if (card) product(+card.dataset.id);
-};
-$("#search").onclick = () => {
-  $("#finder").hidden = false;
-  filter = "Semua";
-  show();
-  $("#koleksi").scrollIntoView();
-  $("input").focus({ preventScroll: true });
-};
-$("input").oninput = show;
-$("#finder button").onclick = () => {
-  $("input").value = "";
-  $("#finder").hidden = true;
-  show();
-};
-$("#moods").innerHTML = items
-  .map((p, i) => '<button data-id="' + i + '">' + p[6] + " →</button>")
-  .join("");
-$("#moods").onclick = (e) => {
-  if (e.target.dataset.id) product(+e.target.dataset.id);
-};
+input.oninput=show;
+$("#finder button").onclick=()=>{ input.value=""; show();input.focus() };
+if(full){$("#finder").hidden=false;if(location.search.includes("cari"))input.focus()}
 show();
-function product(i) {
-  let [name, f, a, b, c, n, m, d] = items[i],
-    size = 50;
-  open(
-    '<div class="detail">' +
-      tile(i) +
-      '<div class="inner"><div class="eyebrow">Eau de parfum · ' +
-      f +
-      "</div><h2>" +
-      name +
-      "</h2><p>" +
-      d +
-      "</p><p>Awal · " +
-      a +
-      "<br>Tengah · " +
-      b +
-      "<br>Dasar · " +
-      c +
-      '</p><button class="opt">10 ml</button> <button class="opt active">50 ml</button><button class="cta"></button></div></div>',
-  );
+}
+if($("#moods")) $("#moods").innerHTML = items.map((p,i)=>`<a href="${url(i)}">${p[6]} →</a>`).join("");
+const detail=$("[data-perfume]");
+if(detail){
+  const i=Number(detail.dataset.perfume);
+  let size=50;
   const update = () => {
-    $(".inner .cta").textContent = "Masukkan tas · " + money(price(i, size));
+    detail.querySelector(".cta").textContent = "Masukkan tas · " + money(price(i, size));
   };
   update();
-  body.querySelectorAll(".opt").forEach(
+  detail.querySelectorAll(".opt").forEach(
     (el) =>
       (el.onclick = () => {
         $(".opt.active").classList.remove("active");
         el.classList.add("active");
+        detail.querySelectorAll(".opt").forEach(b=>b.setAttribute("aria-pressed",b===el));
         size = parseInt(el.textContent);
         update();
       }),
   );
-  $(".inner .cta").onclick = () => {
+  detail.querySelector(".cta").onclick = () => {
     const k = i + "-" + size;
     cart[k] = Math.min(99, (cart[k] || 0) + 1);
     save();
@@ -251,9 +158,9 @@ function basket() {
     })
     .join("");
   if (!rows) {
-    gift = false;
+    gift = false; save();
     open(
-      '<div class="inner"><h2>Tas belanja</h2><p>Tasmu masih kosong.</p><a class="cta" href="#koleksi">Jelajahi koleksi</a></div>',
+      '<div class="inner"><h2>Tas belanja</h2><p>Tasmu masih kosong.</p><a class="cta" href="koleksi.html">Jelajahi koleksi</a></div>',
     );
     $(".inner a").onclick = () => modal.close();
     return;
@@ -282,7 +189,7 @@ function basket() {
       }),
   );
   $(".inner input").onchange = (e) => {
-    gift = e.target.checked;
+    gift = e.target.checked; save();
     basket();
   };
   $(".inner .cta").onclick = async () => {
@@ -303,7 +210,8 @@ function basket() {
     }
   };
 }
-$("#bag").onclick = $("#giftLink").onclick = basket;
+$("#bag").onclick=basket;
+if($("#giftLink")) $("#giftLink").onclick=basket;
 $("#menu").onclick = () =>
   $("#menu").setAttribute("aria-expanded", $("nav").classList.toggle("open"));
 $("header").onclick = (e) => {
@@ -313,13 +221,13 @@ $("header").onclick = (e) => {
   }
 };
 const region = $("#region");
-region.onchange = () => {
+if(region){region.onchange = () => {
   let days = ["1–2", "2–4", "3–5", "4–7"][region.selectedIndex];
   $("#estimate").textContent = days
     ? "Estimasi " + days + " hari kerja setelah pemrosesan (simulasi)."
     : "Di luar area demo. Ketersediaan pengiriman belum dikonfirmasi.";
 };
-region.onchange();
+region.onchange();}
 
 // Keep the campaign photo visible until both the set and the first frame are ready.
 const motion = matchMedia("(prefers-reduced-motion: reduce)");
@@ -348,8 +256,7 @@ async function prepareHero() {
     if (token === revision) sequence.classList.remove("moving", "live");
   }
 }
-motion.addEventListener("change", prepareHero);
-prepareHero();
+if(sequence){motion.addEventListener("change", prepareHero);prepareHero();}
 
 let runtime;
 function mountStory() {
@@ -363,7 +270,7 @@ mountStory();
 const layoutObserver = new ResizeObserver(() => runtime?.layout());
 layoutObserver.observe($("main"));
 
-const families = new Set(items.map((item) => item[1]));
+if($("#facts")){const families = new Set(items.map((item) => item[1]));
 const notes = new Set(items.flatMap((item) => item.slice(2, 5)));
 const facts = [
   [items.length, "Eau de parfum"],
@@ -377,6 +284,7 @@ $("#facts").innerHTML = facts
 $("#overlap").textContent =
   "Embun dan Kabut sama-sama berakhir dengan musk. Coba bandingkan kesan awalnya, limau yang cerah pada Embun dan garam laut pada Kabut.";
 
+}
 const branches = [
   ["Jakarta", "Kemang", "10.00–21.00", "Konsultasi aroma dan kemasan hadiah"],
   [
@@ -399,7 +307,7 @@ const branches = [
     "Coba koleksi lengkap dan kemasan hadiah",
   ],
 ];
-$("#locations").innerHTML = branches
+if($("#locations")) $("#locations").innerHTML = branches
   .map(
     ([city, area, hours, service], i) => `
 <details name="boutique" ${i === 0 ? "open" : ""}><summary>${city}</summary>
@@ -435,8 +343,9 @@ function showStory(step) {
   $("#words").textContent = "“" + quote + "”";
   $("#person").textContent = name + " · " + city;
   $("#chosen").textContent = "Lihat " + items[id][0] + " →";
-  $("#chosen").onclick = () => product(id);
+  $("#chosen").href=url(id);
 }
-$("#prev").onclick = () => showStory(-1);
+if($("#prev")){ $("#prev").onclick = () => showStory(-1);
 $("#next").onclick = () => showStory(1);
 showStory(0);
+}

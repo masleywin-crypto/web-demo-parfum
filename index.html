@@ -6,7 +6,7 @@
     <title>SÉLAR — Rumah Parfum Indonesia</title>
     <meta
       name="description"
-      content="Jelajahi enam eau de parfum SÉLAR dan temukan aroma pilihanmu. Demo rumah parfum lokal."
+      content="Jelajahi 12 eau de parfum SÉLAR dan temukan aroma pilihanmu. Demo rumah parfum lokal."
     />
     <link rel="stylesheet" href="./style.css" />
   </head>
@@ -16,11 +16,11 @@
         <svg viewBox="0 0 24 24">
           <path d="M2 6h20M2 12h20M2 18h20" />
         </svg></button
-      ><a class="logo" href="#awal">SÉLAR</a>
+      ><a class="logo" href="index.html">SÉLAR</a>
       <nav>
-        <a href="#koleksi">Koleksi</a><a href="#panduan">Temukan Aroma</a
-        ><a href="#cerita">Cerita Kami</a><a href="#cabang">Cabang</a
-        ><a href="#layanan">Layanan</a>
+        <a href="koleksi.html">Koleksi</a><a href="panduan.html">Temukan Aroma</a
+        ><a href="cerita.html">Cerita Kami</a><a href="cabang.html">Cabang</a
+        ><a href="layanan.html">Layanan</a>
       </nav>
       <div class="actions">
         <button class="icon" id="search" aria-label="Cari parfum">
@@ -51,7 +51,7 @@
                 <div class="eyebrow">Rumah parfum Indonesia</div>
                 <h1>Jejak aroma,<br /><i>cerita kita.</i></h1>
                 <p>
-                  Enam wewangian yang terinspirasi dari alam dan kenangan di
+                  Dua belas wewangian yang terinspirasi dari alam dan kenangan di
                   Nusantara.
                 </p>
               </div>
@@ -63,7 +63,7 @@
                 </p>
               </div>
             </div>
-            <a class="cta" href="#koleksi">Jelajahi Koleksi <span>→</span></a>
+            <a class="cta" href="koleksi.html">Jelajahi Koleksi <span>→</span></a>
           </div>
           <img class="petal far" src="./flower.webp" alt="" /><img
             class="petal near"
@@ -72,9 +72,10 @@
           />
         </section>
       </div>
+      <!-- section:koleksi -->
       <section id="koleksi" class="pad">
         <div class="between">
-          <h2>Koleksi Parfum</h2>
+          <h2>Pilihan kami</h2>
           <div id="filters"></div>
         </div>
         <div id="finder" hidden>
@@ -82,15 +83,18 @@
             type="search"
             placeholder="Cari nama atau bahan parfum…"
             aria-label="Cari nama atau bahan"
-          /><button>Tutup ×</button>
+          /><button>Hapus ×</button>
         </div>
         <div id="products" data-sc-in></div>
+        <!-- more --><a class="cta more" href="koleksi.html">Lihat 12 parfum →</a><!-- /more -->
       </section>
+      <!-- section:panduan -->
       <section id="panduan" class="pad dark">
         <h2 data-sc-in>Seperti apa <i>suasanamu?</i></h2>
         <p>Pilih satu suasana untuk melihat parfum yang cocok.</p>
         <div id="moods"></div>
       </section>
+      <!-- section:cerita -->
       <section id="cerita" data-sc-act="flow" class="split">
         <div
           class="still"
@@ -122,6 +126,7 @@
         <dl id="facts"></dl>
         <p id="overlap"></p>
       </section>
+      <!-- section:cabang -->
       <section id="cabang" class="boutiques" data-sc-act="flow">
         <div class="locations">
           <h2>Cabang kami di<br /><i>Jabodetabek.</i></h2>
@@ -138,6 +143,7 @@
           />
         </div>
       </section>
+      <!-- section:pelanggan -->
       <section
         class="pad dark customers"
         id="pelanggan"
@@ -156,7 +162,7 @@
               <p id="person"></p>
             </div>
             <div class="between">
-              <button id="chosen"></button>
+              <a id="chosen"></a>
               <div class="switch">
                 <button aria-label="Cerita sebelumnya" id="prev">←</button
                 ><button aria-label="Cerita berikutnya" id="next">→</button>
@@ -165,6 +171,7 @@
           </div>
         </div>
       </section>
+      <!-- section:layanan -->
       <section class="pad" id="layanan">
         <div class="eyebrow">Layanan & pengiriman</div>
         <h2>Dari kami <i>untukmu.</i></h2>
@@ -175,7 +182,7 @@
               Mulai dari suasana yang kamu suka, lalu kenali tiga lapisan aroma
               di setiap detail parfum.
             </p>
-            <a href="#panduan">Pilih suasana →</a>
+            <a href="panduan.html">Pilih suasana →</a>
           </article>
           <article>
             <h3>Bingkisan personal</h3>
@@ -221,11 +228,11 @@
             ada pembayaran atau pengiriman sungguhan.
           </p>
         </details>
-        <a class="cta" href="#koleksi">Pilih parfum →</a>
+        <a class="cta" href="koleksi.html">Pilih parfum →</a>
       </section>
     </main>
     <footer class="dark">
-      <a class="logo" href="#awal">SÉLAR</a
+      <a class="logo" href="index.html">SÉLAR</a
       ><small>Demo brand fiktif · Harga dan layanan simulasi</small
       ><a href="#awal">Kembali ke atas ↑</a>
     </footer>

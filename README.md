@@ -13,15 +13,15 @@ npm run dev
 Untuk menguji versi produksi jalankan `npm run build`, kemudian `npm run preview`. Buka URL yang dicetak terminal. Untuk hosting statis gunakan perintah build yang sama dan direktori dist. Tidak perlu .env. Jangan buka index.html langsung lewat file://.
 
 ## Mengubah konten
-- app.js memuat daftar items, harga dalam ribuan rupiah, aturan ukuran, biaya hadiah, pilihan suasana dan estimasi. ID tas mengikuti indeks item. Bila urutan diubah, perbarui urutan gambar dan versi kunci penyimpanan.
-- public/hero.webp memakai rasio 2:1. public/koleksi.webp memuat enam foto persegi dalam susunan 3 × 2 sesuai urutan items.
+- catalog.js memuat daftar items, harga dalam ribuan rupiah, aturan ukuran dan pilihan suasana. app.js mengatur tas, biaya hadiah dan estimasi. ID tas mengikuti indeks item. Bila urutan diubah, perbarui urutan gambar dan versi kunci penyimpanan.
+- public/hero.webp memakai rasio 2:1. public/koleksi.webp dan public/koleksi-2.webp masing-masing memuat enam foto persegi dalam susunan 3 × 2 sesuai urutan items.
 - index.html memuat navigasi, area, layanan dan FAQ. style.css mengatur tata letak. model.js memuat bentuk, label, cahaya dan kontrol. Modul 3D dimuat otomatis pada hero dengan latar set.webp. Gerakan mengikuti scroll maju dan mundur. Saat reduced motion aktif atau WebGL gagal, hero memakai foto statis.
-- Tas menyimpan produk, ukuran dan jumlah secara lokal. Pilihan hadiah hanya berlaku selama sesi halaman. Salin draf memakai clipboard atau teks manual. Tidak ada data pelanggan, sinkronisasi, ongkir aktual, pengiriman pesan, pembayaran atau pemesanan nyata.
+- Tas menyimpan produk, ukuran dan jumlah secara lokal. Pilihan hadiah berlaku selama sesi tab. Salin draf memakai clipboard atau teks manual. Tidak ada data pelanggan, sinkronisasi, ongkir aktual, pengiriman pesan, pembayaran atau pemesanan nyata.
 
 ## Verifikasi lokal
 Build produksi berhasil. F1 hingga F5 diuji pada Chromium dengan viewport 390, 768 dan 1440 piksel. Enam pemeriksaan tampilan awal dalam dua preferensi gerak lulus tanpa luapan, gambar rusak atau pelanggaran axe yang terdeteksi. Pemeriksaan otomatis tidak menjamin semua aspek kontras atau aksesibilitas. Perangkat fisik, Safari dan Firefox belum diuji.
 
-Untuk uji ulang, gulir perlahan hingga sisi belakang lalu label depan kembali terlihat, gulir balik ke awal dan pilih Senja 10 ml, tambah sampai dua unit, muat ulang dan pilih kotak hadiah. Subtotal seharusnya Rp223.000. Salin draf dan kurangi sampai kosong. Filter Segar menghasilkan dua parfum. Pencarian mawar menghasilkan Laras. Pilih Bali untuk estimasi 3–5 hari kerja. Buka FAQ.
+Untuk uji ulang, gulir perlahan hingga sisi belakang lalu label depan kembali terlihat, gulir balik ke awal dan pilih Senja 10 ml, tambah sampai dua unit, muat ulang dan pilih kotak hadiah. Subtotal seharusnya Rp223.000. Salin draf dan kurangi sampai kosong. Filter Segar menghasilkan tiga parfum. Pencarian mawar menghasilkan Laras. Pilih Bali untuk estimasi 3–5 hari kerja. Buka FAQ.
 
 Sebelum penggunaan komersial ganti seluruh identitas fiktif, visual, harga dan ketentuan dengan data bisnis yang disetujui. Bayu mengatur hosting dan integrasi produksi.
 
@@ -30,3 +30,6 @@ Skill dan runtime lokal dari [nateherkai/scroll-craft](https://github.com/natehe
 
 ## Halaman utama
 Di app.js, facts menghitung jumlah parfum, keluarga aroma, nuansa unik dan kombinasi dua ukuran dari items. branches memuat lima cabang simulasi di Jabodetabek. stories berisi tiga kisah rekaan dan indeks parfum terkait. Sesuaikan teks perbandingan aroma jika daftar parfum diganti. public/racik.webp dan public/butik.webp adalah ilustrasi AI. Ganti seluruh cabang, jam, foto dan kisah dengan informasi terverifikasi dan berizin sebelum penggunaan komersial.
+
+## Halaman statis
+Vite membaca index.html dan catalog.js melalui vite.config.js saat dijalankan. Lima halaman utama lain dan 12 detail parfum dibuat ulang otomatis di root proyek. Jangan edit HTML hasil generasi. Ubah bagian yang ditandai komentar section di index.html atau templat di vite.config.js, lalu mulai ulang server. Semua 18 halaman masuk ke dist. Tautan relatif mendukung subdirektori tanpa konfigurasi routing. Beranda menampilkan enam pilihan, termasuk Sagara, Bara dan Purnama. Filter keluarga mencakup semua parfum. Untuk mencari seluruh produk buka koleksi.html.
