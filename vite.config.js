@@ -52,7 +52,7 @@ items.forEach(([name,f,a,b,c,n,m,d],i)=>{
         <dl class="layers" data-sc-act="flow">${[a,b,c].map((note,j)=>`<div><dt>${["Awal","Tengah","Dasar"][j]}</dt><dd>${note}</dd></div>`).join("")}</dl>
         <button class="opt" aria-pressed="false">10 ml</button><button class="opt active" aria-pressed="true">50 ml</button>
         <button class="cta">Masukkan tas · ${money(n)}</button>
-        <small>Visual botol 50 ml · Harga simulasi</small>
+        <small><span id="volume" aria-live="polite">Botol klasik · 50 ml</span> · Harga simulasi</small>
         <div class="journal">
           <h2>${title}</h2><p>${story}</p>
           <h3>Perjalanan aroma</h3><p>${journey}</p>

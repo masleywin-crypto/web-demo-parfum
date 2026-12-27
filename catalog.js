@@ -69,8 +69,8 @@ const items = [
 const money = (n) => "Rp" + (n * 1000).toLocaleString("id-ID");
 const price = (id, size) =>
   size == 50 ? items[id][5] : Math.round(items[id][5] * 0.3);
-const tile = (id) =>
-  '<span class="tile' + (id>=6?' second':'') + '" role="img" aria-label="Botol ' +
+const tile = (id, size = 50) =>
+  '<span class="tile' + (id>=6?' second':'') + (size == 10?' travel':'') + '" role="img" aria-label="Botol ' +
   items[id][0] +
   '" style="background-position:' +
   (id % 3) * 50 +

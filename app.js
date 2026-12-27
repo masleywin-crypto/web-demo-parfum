@@ -117,6 +117,13 @@ if(detail){
   const i=Number(detail.dataset.perfume);
   let size=50;
   const update = () => {
+    const view = detail.querySelector(".product-view");
+    const name = items[i][0] + " " + size + " ml";
+    view.dataset.size = size;
+    $(".viewer").setAttribute("aria-label", "Sudut botol " + name + " dalam derajat");
+    $(".flacon .tile").setAttribute("aria-label", "Botol " + name);
+    $("#volume").textContent = (size === 10 ? "Botol perjalanan" : "Botol klasik") + " · " + size + " ml";
+    view.dispatchEvent(new Event("sizechange"));
     detail.querySelector(".cta").textContent = "Masukkan tas · " + money(price(i, size));
   };
   update();
@@ -149,7 +156,7 @@ function basket() {
       lines.push(n + " × " + name + " — " + money(amount));
       return (
         '<div class="bagrow">' +
-        tile(id) +
+        tile(id, size) +
         "<div>" +
         name +
         "<br>" +

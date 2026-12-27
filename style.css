@@ -1207,3 +1207,17 @@ nav [aria-current] { text-decoration:underline; text-underline-offset:6px }
  .product-view > .studio {position:relative;top:0;max-width:320px}
  .flacon {width:100%}
 }
+
+.live .plate { transform: scale(var(--dolly,1)) }
+.viewer::before {
+  left:0; right:0;
+  transform: translateX(var(--cast-x,0%)) scaleX(calc(.62 * var(--cast-size,1)));
+  opacity: var(--cast-opacity,1);
+}
+
+.tile.travel, [data-size="10"] .flacon .tile {
+  background-image: url(/travel.webp);
+}
+.tile.travel.second, [data-size="10"] .flacon .tile.second {
+  background-image: url(/travel-2.webp);
+}

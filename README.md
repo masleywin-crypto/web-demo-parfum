@@ -1,6 +1,6 @@
 # SÉLAR
 
-Demo rumah parfum lokal fiktif berbahasa Indonesia. Visual kampanye dan katalog dibuat dengan AI. Model Senja dibuat secara prosedural di Three.js. Visual 3D merupakan interpretasi botol 50 ml.
+Demo rumah parfum lokal fiktif berbahasa Indonesia. Visual kampanye dan katalog dibuat dengan AI. Model Senja dibuat secara prosedural di Three.js. Hero menampilkan Senja 50 ml. Halaman detail menyediakan dua ukuran 3D.
 
 ## Menjalankan
 Gunakan Node.js 24 dan npm 11. Jalankan dari root repo.
@@ -44,4 +44,4 @@ Uji dengan membuka koleksi, memilih Hangat, mengetik kopi, lalu membuka Bara. Ke
 ## Studio 3D
 Setiap detail menggunakan model Three.js dari hero. Geser horizontal untuk memutar, gunakan tombol kiri atau kanan untuk langkah 45°, dan tekan Home atau Tampak depan untuk mengembalikan label. Saat scroll, posisi manual ditambahkan ke putaran otomatis. Mode gerak terbatas mempertahankan kontrol manual. Jika WebGL atau latar tidak tersedia, pengunjung tetap bisa menggunakan foto dan kontrol belanja.
 
-profiles.js menyimpan dua warna cairan dan teks editorial dalam urutan catalog.js. public/studio.webp dan public/studio-2.webp berisi latar foto AI tanpa botol dalam grid 3 × 2 mengikuti urutan yang sama dengan koleksi. Model tetap memperlihatkan kemasan 50 ml saat ukuran perjalanan dipilih. Informasi aroma bersifat ilustrasi demo.
+profiles.js menyimpan dua warna cairan dan teks editorial dalam urutan catalog.js. public/studio.webp dan public/studio-2.webp berisi latar foto AI tanpa botol dalam grid 3 × 2 mengikuti urutan yang sama dengan koleksi. Pilih 10 ml untuk botol perjalanan atau 50 ml untuk botol klasik. Kedua model berbagi posisi putar dan transisi 800 ms yang dapat dibalik. Mode pengurangan gerak langsung menampilkan ukuran terpilih. Gambar tas dan cadangan 10 ml berasal dari render model di public/travel.webp dan public/travel-2.webp. Informasi aroma bersifat ilustrasi demo.

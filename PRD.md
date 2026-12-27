@@ -29,4 +29,6 @@ F13. Terapkan Scroll Craft dua arah pada lima halaman informasi dan dua belas de
 
 ## Revisi 7 • Studio parfum
 F15. Dua belas botol Three.js memakai geometri hero, warna cairan, latar dan label varian. Putar dengan sentuhan, tetikus dan keyboard. Scroll maju dan mundur menggerakkan model. Pertahankan putaran manual saat scroll, dukung kembali ke label depan, gerak terbatas dan foto cadangan.
-F16. Katalog berisi pengantar dan jumlah hasil. Setiap detail memuat kisah, tiga tahap aroma, pembanding dan panduan memilih ukuran. Foto dan model mengilustrasikan 50 ml.
+F16. Katalog berisi pengantar dan jumlah hasil. Setiap detail memuat kisah, tiga tahap aroma, pembanding dan panduan memilih ukuran. Ukuran awal adalah 50 ml.
+
+F17. Pilihan 10 ml dan 50 ml mengatur bentuk, label, bayangan, gambar cadangan, harga dan tas. Pergantian ukuran dapat dibalik saat berlangsung, mempertahankan rotasi dan posisi scroll, serta langsung selesai bila gerak dibatasi.
