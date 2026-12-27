@@ -270,7 +270,7 @@ h3 {
   padding: 15%;
 }
 .still {
-  background: url(/hero.webp) 96% center/cover;
+  background: url(/racik.webp) center/cover;
 }
 .split a,
 article :is(a, button) {
@@ -815,5 +815,162 @@ input[type="checkbox"] {
   }
   .notes h2 {
     font-size: 64px;
+  }
+}
+.numbers {
+  text-align: center;
+}
+#facts {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  margin: 3.2rem auto;
+  gap: 24px 0;
+}
+#facts div {
+  display: flex;
+  flex-direction: column-reverse;
+  justify-content: flex-end;
+  gap: 14px;
+  padding: 0 14px;
+}
+#facts div + div {
+  border-left: 1px solid #d6cdbf;
+}
+#facts dd {
+  font:
+    italic clamp(60px, 6vw, 108px) / 1 Georgia,
+    serif;
+  color: #815022;
+  margin: 0;
+}
+#facts dt {
+  line-height: 1.45;
+}
+#overlap {
+  max-width: 580px;
+  margin: 0 auto;
+}
+.boutiques {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  background: #eee7da;
+}
+.locations {
+  padding: 12% 12% 12% 14%;
+}
+#locations {
+  margin-top: 30px;
+}
+#locations details {
+  padding: 0;
+}
+#locations summary {
+  font:
+    25px Georgia,
+    serif;
+  padding: 16px 0;
+}
+#locations p {
+  margin: 0 0 20px;
+}
+#locations details:last-child {
+  border-bottom: 1px solid #c4beaf;
+}
+.boutique-photo {
+  position: relative;
+}
+.boutique-photo img {
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  inset: 0;
+  object-fit: cover;
+}
+.customers small {
+  font-size: 14px;
+  color: #e0d6c4;
+}
+.story-layout {
+  display: grid;
+  grid-template-columns: 32% 1fr;
+  align-items: center;
+  gap: 7%;
+  margin-top: 3.5vw;
+}
+#words {
+  font:
+    clamp(23px, 2.45vw, 44px) / 1.3 Georgia,
+    serif;
+  letter-spacing: -0.02em;
+  margin: 0;
+  text-wrap: pretty;
+}
+#person {
+  margin: 1.6em 0 2.3em;
+}
+.switch {
+  display: flex;
+  gap: 12px;
+}
+.switch button {
+  border: 1px solid #b3b3a5;
+  border-radius: 50%;
+  width: 46px;
+  height: 46px;
+  font-size: 23px;
+}
+.switch button:hover {
+  background: #efe7d5;
+  color: #27251e;
+  opacity: 1;
+}
+#chosen {
+  border-bottom: 1px solid;
+  padding: 10px 0;
+}
+@media (max-width: 950px) {
+  .locations {
+    padding: 10%;
+  }
+  .story-layout {
+    gap: 5%;
+  }
+  nav {
+    gap: 12px;
+  }
+}
+@media (max-width: 740px) {
+  #facts {
+    grid-template-columns: 1fr 1fr;
+    margin: 32px auto;
+  }
+  #facts div:nth-child(3) {
+    border: 0;
+  }
+  .boutiques,
+  .story-layout {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+  .boutique-photo {
+    grid-row: 1;
+    height: 70vw;
+  }
+  .locations {
+    padding: 40px 6%;
+  }
+  .story-layout {
+    margin-top: 25px;
+  }
+  #portrait {
+    width: 36vw;
+    max-width: 160px;
+    margin-bottom: 25px;
+  }
+  #person {
+    margin: 20px 0;
+  }
+  #words {
+    font-size: 22px;
   }
 }

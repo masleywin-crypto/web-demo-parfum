@@ -27,3 +27,6 @@ Sebelum penggunaan komersial ganti seluruh identitas fiktif, visual, harga dan k
 
 ## Scroll Craft
 Skill dan runtime lokal dari [nateherkai/scroll-craft](https://github.com/nateherkai/scroll-craft/tree/75d81f74e83692add18cd7a8a8e078b8a887a579) disimpan di .agents/skills/scroll-craft beserta lisensi MIT. Pertahankan direktori tersembunyi ini saat menyalin kode. Vite membundel engine/scrollcraft.js untuk transisi katalog, panduan, cerita dan layanan. Tidak perlu akun tambahan, API gambar, atau proses instalasi skill terpisah untuk menjalankan website. Kode Three.js pada model.js mengatur rotasi, gerak tutup, cahaya dan kamera. Dua lapisan foto flower.webp mengikuti variabel CSS --bloom dan --turn. Uji arah balik, posisi tengah, navigasi ke katalog dan mode gerak terbatas setelah mengganti ukuran aset.
+
+## Halaman utama
+Di app.js, facts menghitung jumlah parfum, keluarga aroma, nuansa unik dan kombinasi dua ukuran dari items. branches memuat lima cabang simulasi di Jabodetabek. stories berisi tiga kisah rekaan dan indeks parfum terkait. Sesuaikan teks perbandingan aroma jika daftar parfum diganti. public/racik.webp dan public/butik.webp adalah ilustrasi AI. Ganti seluruh cabang, jam, foto dan kisah dengan informasi terverifikasi dan berizin sebelum penggunaan komersial.

@@ -362,3 +362,81 @@ motion.addEventListener("change", mountStory);
 mountStory();
 const layoutObserver = new ResizeObserver(() => runtime?.layout());
 layoutObserver.observe($("main"));
+
+const families = new Set(items.map((item) => item[1]));
+const notes = new Set(items.flatMap((item) => item.slice(2, 5)));
+const facts = [
+  [items.length, "Eau de parfum"],
+  [families.size, "Keluarga aroma"],
+  [notes.size, "Nuansa aroma unik"],
+  [items.length * 2, "Pilihan aroma dan ukuran"],
+];
+$("#facts").innerHTML = facts
+  .map(([value, label]) => `<div><dt>${label}</dt><dd>${value}</dd></div>`)
+  .join("");
+$("#overlap").textContent =
+  "Embun dan Kabut sama-sama berakhir dengan musk. Coba bandingkan kesan awalnya, limau yang cerah pada Embun dan garam laut pada Kabut.";
+
+const branches = [
+  ["Jakarta", "Kemang", "10.00–21.00", "Konsultasi aroma dan kemasan hadiah"],
+  [
+    "Bogor",
+    "Pajajaran",
+    "10.00–20.00",
+    "Coba koleksi lengkap dan ukuran perjalanan",
+  ],
+  [
+    "Depok",
+    "Margonda",
+    "10.00–21.00",
+    "Konsultasi aroma dan coba parfum di kulit",
+  ],
+  ["Tangerang", "Serpong", "10.00–22.00", "Pilihan bingkisan dan kartu ucapan"],
+  [
+    "Bekasi",
+    "Pekayon",
+    "10.00–21.00",
+    "Coba koleksi lengkap dan kemasan hadiah",
+  ],
+];
+$("#locations").innerHTML = branches
+  .map(
+    ([city, area, hours, service], i) => `
+<details name="boutique" ${i === 0 ? "open" : ""}><summary>${city}</summary>
+<p><strong>SÉLAR ${area}</strong><br>Setiap hari, ${hours} WIB<br>${service}</p></details>`,
+  )
+  .join("");
+
+const stories = [
+  [
+    "Nara",
+    "Jakarta",
+    0,
+    "Aku pakai Senja waktu pulang ke rumah Ibu. Pas kami duduk di teras, Ibu tanya, ‘Kambojanya sudah berbunga lagi, ya?’ Padahal pohonnya baru dipangkas.",
+  ],
+  [
+    "Dimas",
+    "Bogor",
+    1,
+    "Di kereta pagi aku sering masih setengah tidur. Begitu kecium wangi limau dari lengan kemeja, rasanya seperti menyesap es teh jeruk pertama di hari yang panas.",
+  ],
+  [
+    "Alya",
+    "Bekasi",
+    2,
+    "Aku dan adikku sama-sama suka Laras. Dia paling suka mawarnya, aku justru menunggu aroma vanila yang muncul belakangan. Sekarang kami punya satu botol masing-masing.",
+  ],
+];
+let storyIndex = 0;
+function showStory(step) {
+  storyIndex = (storyIndex + step + stories.length) % stories.length;
+  const [name, city, id, quote] = stories[storyIndex];
+  $("#portrait").innerHTML = tile(id);
+  $("#words").textContent = "“" + quote + "”";
+  $("#person").textContent = name + " · " + city;
+  $("#chosen").textContent = "Lihat " + items[id][0] + " →";
+  $("#chosen").onclick = () => product(id);
+}
+$("#prev").onclick = () => showStory(-1);
+$("#next").onclick = () => showStory(1);
+showStory(0);

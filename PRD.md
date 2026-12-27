@@ -15,3 +15,6 @@ Uji browser lokal dan catat batas verifikasi di README.
 
 ## Revisi 3 • Scroll Craft
 Pertahankan F1–F5. Sinkronkan portret Senja dengan putaran, pembukaan tutup, bunga dan deskripsi aroma. Gulir balik memulihkan tampilan pertama. Katalog dan cerita tetap tersedia dengan gerak terbatas. Tanpa layanan berbayar atau data tambahan.
+
+## Revisi 4 • Beranda
+F6 Cerita brand dan angka yang dihitung dari data katalog. F7 Lima cabang Jabodetabek simulasi dengan jam dan layanan per kota. F8 Tiga cerita pelanggan fiktif dengan tautan ke parfum yang sesuai. Periksa interaksi dan keterbacaan di tiga lebar layar.
