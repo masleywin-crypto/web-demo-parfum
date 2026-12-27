@@ -15,12 +15,12 @@ Untuk menguji versi produksi jalankan `npm run build`, kemudian `npm run preview
 ## Mengubah konten
 - app.js memuat daftar items, harga dalam ribuan rupiah, aturan ukuran, biaya hadiah, pilihan suasana dan estimasi. ID tas mengikuti indeks item. Bila urutan diubah, perbarui urutan gambar dan versi kunci penyimpanan.
 - public/hero.webp memakai rasio 2:1. public/koleksi.webp memuat enam foto persegi dalam susunan 3 × 2 sesuai urutan items.
-- index.html memuat navigasi, area, layanan dan FAQ. style.css mengatur tata letak. model.js memuat bentuk, label, cahaya dan kontrol. Modul 3D sekitar 555 kB sebelum kompresi dimuat saat pengunjung memilih Putar 3D.
+- index.html memuat navigasi, area, layanan dan FAQ. style.css mengatur tata letak. model.js memuat bentuk, label, cahaya dan kontrol. Modul 3D dimuat otomatis pada hero dengan latar set.webp. Gerakan mengikuti scroll maju dan mundur. Saat reduced motion aktif atau WebGL gagal, hero memakai foto statis.
 - Tas menyimpan produk, ukuran dan jumlah secara lokal. Pilihan hadiah hanya berlaku selama sesi halaman. Salin draf memakai clipboard atau teks manual. Tidak ada data pelanggan, sinkronisasi, ongkir aktual, pengiriman pesan, pembayaran atau pemesanan nyata.
 
 ## Verifikasi lokal
 Build produksi berhasil. F1 hingga F5 diuji pada Chromium dengan viewport 390, 768 dan 1440 piksel. Enam pemeriksaan tampilan awal dalam dua preferensi gerak lulus tanpa luapan, gambar rusak atau pelanggaran axe yang terdeteksi. Pemeriksaan otomatis tidak menjamin semua aspek kontras atau aksesibilitas. Perangkat fisik, Safari dan Firefox belum diuji.
 
-Untuk uji ulang buka Putar 3D, geser, atur ulang, pilih Senja 10 ml, tambah sampai dua unit, muat ulang dan pilih kotak hadiah. Subtotal seharusnya Rp223.000. Salin draf dan kurangi sampai kosong. Filter Segar menghasilkan dua parfum. Pencarian mawar menghasilkan Laras. Pilih Bali untuk estimasi 3–5 hari kerja. Buka FAQ.
+Untuk uji ulang, gulir perlahan hingga sisi belakang lalu label depan kembali terlihat, gulir balik ke awal dan pilih Senja 10 ml, tambah sampai dua unit, muat ulang dan pilih kotak hadiah. Subtotal seharusnya Rp223.000. Salin draf dan kurangi sampai kosong. Filter Segar menghasilkan dua parfum. Pencarian mawar menghasilkan Laras. Pilih Bali untuk estimasi 3–5 hari kerja. Buka FAQ.
 
 Sebelum penggunaan komersial ganti seluruh identitas fiktif, visual, harga dan ketentuan dengan data bisnis yang disetujui. Bayu mengatur hosting dan integrasi produksi.

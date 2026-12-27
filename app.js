@@ -74,8 +74,7 @@ const tile = (id) =>
   '%"></span>';
 let filter = "Semua",
   cart = {},
-  gift = false,
-  dispose;
+  gift = false;
 const modal = $("dialog"),
   body = $("#content");
 try {
@@ -97,17 +96,12 @@ function save() {
 }
 save();
 function open(html) {
-  dispose?.();
-  dispose = null;
   body.innerHTML = html;
   if (!modal.open) modal.showModal();
   modal.scrollTop = 0;
   $("#close").focus({ preventScroll: true });
 }
-modal.onclose = () => {
-  dispose?.();
-  dispose = null;
-};
+
 $("#close").onclick = () => modal.close();
 modal.onclick = (e) => {
   if (e.target === modal) modal.close();
@@ -325,21 +319,32 @@ region.onchange = () => {
     : "Di luar area demo. Ketersediaan pengiriman belum dikonfirmasi.";
 };
 region.onchange();
-$("#view").onclick = async () => {
-  open(
-    '<div class="viewer"><h2>Senja</h2><div id="stage">Memuat model 3D…</div><p>Geser untuk memutar botol</p><div class="controls"><button aria-label="Putar kiri">←</button><button>Atur ulang</button><button aria-label="Putar kanan">→</button></div><button class="cta" style="margin-top:16px">Lihat Senja →</button></div>',
-  );
-  $(".viewer .cta").onclick = () => product(0);
-  const stage = $("#stage");
+
+// Keep the campaign photo visible until both the set and the first frame are ready.
+const motion = matchMedia("(prefers-reduced-motion: reduce)");
+const sequence = $(".sequence");
+let unmount,
+  revision = 0;
+async function prepareHero() {
+  const token = ++revision;
+  unmount?.();
+  unmount = null;
+  sequence.classList.remove("live", "moving");
+  if (motion.matches) return;
+  sequence.classList.add("moving");
   try {
-    let m = await import("./model.js");
-    if (stage.isConnected && modal.open) dispose = m.mount(stage);
+    const background = new Image();
+    background.src = new URL("./set.webp", import.meta.url).href;
+    const [model] = await Promise.all([
+      import("./model.js"),
+      background.decode(),
+    ]);
+    if (token !== revision) return;
+    $(".photo").style.setProperty("--set", 'url("' + background.src + '")');
+    unmount = model.mount($("#stage"), sequence);
   } catch {
-    if (stage.isConnected) {
-      stage.innerHTML = tile(0);
-      $(".viewer p").textContent =
-        "Tampilan 3D tidak tersedia. Foto Senja ditampilkan.";
-      $(".controls").remove();
-    }
+    if (token === revision) sequence.classList.remove("moving", "live");
   }
-};
+}
+motion.addEventListener("change", prepareHero);
+prepareHero();

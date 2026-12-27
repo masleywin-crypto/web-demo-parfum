@@ -42,10 +42,8 @@ nav,
 #bag,
 .between,
 footer,
-.rotate,
 #filters,
-#finder:not([hidden]),
-.controls {
+#finder:not([hidden]) {
   display: flex;
   align-items: center;
 }
@@ -158,11 +156,9 @@ p {
   margin-bottom: 30px;
 }
 .cta,
-.rotate,
 #filters button,
 #moods button,
-.opt,
-.controls button {
+.opt {
   border-radius: 40px;
   display: inline-flex;
   align-items: center;
@@ -180,18 +176,6 @@ p {
 .cta span {
   font-size: 20px;
 }
-.rotate {
-  position: absolute;
-  right: 6%;
-  bottom: 7%;
-  background: #fffcf1ed;
-  gap: 9px;
-  padding: 12px 20px;
-  box-shadow: 0 3px 18px #0001;
-}
-.rotate svg {
-  width: 19px;
-}
 .pad {
   padding: 6vw 7%;
 }
@@ -204,8 +188,7 @@ p {
   flex-wrap: wrap;
 }
 #filters button,
-.opt,
-.controls button {
+.opt {
   border: 1px solid #c8c4b8;
   padding: 10px 17px;
   font-size: 13px;
@@ -412,32 +395,6 @@ input[type="checkbox"] {
 #finder button {
   white-space: nowrap;
 }
-.viewer {
-  text-align: center;
-  padding: 24px 0;
-  background: radial-gradient(ellipse, #fffdf4, #dcc6a6);
-}
-.viewer canvas {
-  display: block;
-  width: 100%;
-  height: min(55dvh, 540px);
-  touch-action: none;
-  cursor: grab;
-}
-.controls {
-  justify-content: center;
-  gap: 8px;
-}
-.controls button {
-  background: #fff8;
-}
-.viewer p {
-  margin: 6px 0;
-}
-.viewer .tile {
-  max-width: 330px;
-  margin: auto;
-}
 @media (max-width: 950px) {
   nav {
     gap: 15px;
@@ -534,10 +491,6 @@ input[type="checkbox"] {
   .cta {
     padding: 11px 20px;
   }
-  .rotate {
-    bottom: 4%;
-    padding: 10px 14px;
-  }
   h2 {
     font-size: 39px;
   }
@@ -615,13 +568,6 @@ input[type="checkbox"] {
     scroll-behavior: auto;
   }
 }
-#stage {
-  background: radial-gradient(
-    ellipse 28% 5% at 50% 91%,
-    #50301266,
-    transparent
-  );
-}
 @media (max-width: 740px) {
   .photo {
     top: 39%;
@@ -630,4 +576,132 @@ input[type="checkbox"] {
   .hero {
     height: clamp(720px, 175vw, 850px);
   }
+}
+.sequence {
+  --travel: clamp(460px, 85svh, 980px);
+  --height: clamp(510px, min(58vw, 100svh - 76px), 1020px);
+}
+.sequence .hero {
+  height: var(--height);
+}
+.sequence.moving {
+  height: calc(var(--height) + var(--travel));
+}
+.moving .hero {
+  position: sticky;
+  top: min(76px, 100svh - var(--height));
+}
+.live .photo {
+  background-image: var(--set);
+  background-position: 72% center;
+  background-size: 100% 100%;
+}
+#stage {
+  position: absolute;
+  height: 100%;
+  width: 46%;
+  left: 71%;
+  bottom: 0;
+  transform: translateX(-50%);
+  visibility: hidden;
+}
+.live #stage {
+  visibility: visible;
+}
+#stage canvas {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+#stage:before,
+#stage:after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  width: calc(var(--bottle) * 1.16);
+  height: 10%;
+  bottom: 13%;
+  transform: translateX(-50%);
+  background: radial-gradient(
+    ellipse,
+    #321400b0 10%,
+    #47240566 51%,
+    transparent 71%
+  );
+}
+#stage:after {
+  bottom: 12%;
+  height: 12%;
+  transform: skewX(-55deg) translateX(-9%);
+  background: radial-gradient(ellipse, #81430f70, transparent 70%);
+  z-index: -1;
+}
+.cue {
+  display: none;
+  position: absolute;
+  bottom: 5%;
+  left: 7%;
+  align-items: center;
+  gap: 12px;
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+.live .cue {
+  display: flex;
+}
+.cue span {
+  width: 48px;
+  height: 2px;
+  background: #34240936;
+}
+.cue span:after {
+  content: "";
+  display: block;
+  background: #302617;
+  height: 100%;
+  transform-origin: left;
+  transform: scaleX(var(--progress, 0.05));
+}
+@media (max-width: 740px) {
+  .sequence {
+    --height: clamp(700px, 100svh - 62px, 900px);
+    --travel: 70svh;
+  }
+  .moving .hero {
+    top: min(62px, 100svh - var(--height));
+  }
+  .live .photo {
+    mask-image: linear-gradient(transparent, #000 10%);
+    background-size: auto 100%;
+    background-position: 87% center;
+    top: calc(280px + 5vw);
+  }
+  #stage {
+    width: 100%;
+    left: 50%;
+  }
+  .intro {
+    pointer-events: none;
+  }
+  .intro a {
+    pointer-events: auto;
+  }
+  .live .cue {
+    display: none;
+  }
+}
+/* Keep the scene full-height on portrait tablets while reserving room for the copy. */
+@media (min-width:741px) {
+  .sequence.moving {--height:max(510px,100svh - 76px)}
+}
+@media (min-width:741px) and (max-aspect-ratio: 6/5) {
+  .moving .hero {align-items:flex-start;background:#f7edda}
+  .moving .intro {width:100%;padding:5svh 7% 0}
+  .moving h1 {font-size:clamp(56px,7.3svh,88px);margin:2svh 0}
+  .moving .intro p {margin:1.5svh 0 2svh;max-width:32em}
+  .moving .photo {top:max(320px,38%);mask-image:linear-gradient(transparent,#000 10%);background-position:85% center;background-size:cover}
+  .moving #stage {width:74%;left:57%}
+  .live .cue {display:none}
 }
