@@ -18,3 +18,5 @@ Pertahankan F1–F5. Sinkronkan portret Senja dengan putaran, pembukaan tutup, b
 
 ## Revisi 4 • Beranda
 F6 Cerita brand dan angka yang dihitung dari data katalog. F7 Lima cabang Jabodetabek simulasi dengan jam dan layanan per kota. F8 Tiga cerita pelanggan fiktif dengan tautan ke parfum yang sesuai. Periksa interaksi dan keterbacaan di tiga lebar layar.
+
+F9. Empat bagian setelah panduan mengikuti posisi scroll dua arah tanpa pin tambahan. Pertahankan akses keyboard, navigasi langsung, dan komposisi statis saat pengurangan gerak aktif.

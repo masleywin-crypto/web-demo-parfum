@@ -14,5 +14,5 @@ Pilih format galeri karena enam aroma perlu dibandingkan bebas. Format film tung
 1. Hero diam saat masuk, kemudian pengunjung mengendalikan putaran. Tutup naik, kamboja melintas, nama Senja dan tiga lapisan aromanya muncul. Hanya bagian ini yang menahan layar.
 2. Katalog muncul berurutan. Pilihan, filter dan harga tetap bisa diakses tanpa animasi.
 3. Panduan suasana merespons pilihan pengunjung.
-4. Foto cerita terbuka dari tepi dan teks muncul saat masuk layar.
+4. Keakraban saat mendekati meja racik, rasa ingin tahu saat angka muncul berurutan, undangan masuk saat pintu butik terbuka dan kedekatan saat foto diikuti kutipan. Empat adegan mengikuti scroll dua arah tanpa menahan layar. Hero tetap menjadi puncak.
 5. Layanan dan FAQ diikuti ajakan kembali memilih parfum.
